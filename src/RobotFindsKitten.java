@@ -23,10 +23,10 @@ public class RobotFindsKitten {
 		System.out.println(robot.getNom() + "[" + robot.getNbCles() + "]>");
 		
 		// Boucle pour bouger le robot 
-		while (finDuJeu(grilleJeu, robot) == false) {
 		Scanner scanner = new Scanner(System.in);
-		String entree  = scanner.nextLine();
-		if (entree != "") {
+		while (finDuJeu(grilleJeu, robot) == false && scanner.hasNextLine()) {
+		String entree  = scanner.nextLine().trim();
+		if (!entree.isEmpty()) {
 		char deplacement = entree.charAt(0);
 		deplacerRobot(robot, deplacement, grilleJeu);
 		grilleJeu.afficher(robot);
