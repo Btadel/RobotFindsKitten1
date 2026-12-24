@@ -1,5 +1,7 @@
 # RobotFindsKitten
 
+[![Build](https://github.com/Btadel/RobotFindsKitten1/actions/workflows/build.yml/badge.svg)](https://github.com/Btadel/RobotFindsKitten1/actions/workflows/build.yml)
+
 Version en Java et en console du jeu classique *robotfindskitten*. Le robot R.O.B. explore un donjon de 10 pièces à la recherche du chaton, caché parmi des dizaines d'objets qui ne sont pas des chatons.
 
 ```
