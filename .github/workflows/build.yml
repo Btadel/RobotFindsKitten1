@@ -1,0 +1,20 @@
+name: Build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Compile
+        run: javac -encoding UTF-8 -Xlint:all -d out src/*.java
+      - name: Smoke test
+        run: printf 'd\n\nw\na\ns\n' | java -cp out RobotFindsKitten
