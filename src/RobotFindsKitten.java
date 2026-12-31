@@ -49,7 +49,6 @@ public class RobotFindsKitten {
 			return partieTerminee;
 	}
 	
-	// À FAIRE : 		 - Fonction à décomposer / optimiser....... beaucoup trop chargée
 	
 	public static void deplacerRobot(Robot robot, char entree, Grille grille) {
 		int positionRobotX = robot.getPoint().getX();
@@ -58,25 +57,20 @@ public class RobotFindsKitten {
 		
 		Point nouvellePos = null;
 		
-		if (entree == 'a') {
-			nouvellePos = new Point(positionRobotX-1,positionRobotY);
-			}
-		else if (entree == 'w') {
-			nouvellePos = new Point(positionRobotX,positionRobotY-1);
-		}
-		else if (entree == 's') {
-			nouvellePos = new Point(positionRobotX,positionRobotY+1);
-		}
-		else if (entree == 'd') {
-			nouvellePos = new Point(positionRobotX+1,positionRobotY);
-		}
-		else if (entree == 't' && teleporteur == true ){
-			Point teleportation =  grille.randomEmptyCell();
-			nouvellePos = teleportation;
-			robot.setPoint(teleportation);
-		}
-		else if (entree != 'a' || entree != 's' || entree != 'd' || entree !='w' || (entree == 't' && teleporteur == false)) {
-			return;
+		switch (entree) {
+			case 'a': nouvellePos = new Point(positionRobotX - 1, positionRobotY); break;
+			case 'w': nouvellePos = new Point(positionRobotX, positionRobotY - 1); break;
+			case 's': nouvellePos = new Point(positionRobotX, positionRobotY + 1); break;
+			case 'd': nouvellePos = new Point(positionRobotX + 1, positionRobotY); break;
+			case 't':
+				if (!teleporteur) {
+					return;
+				}
+				nouvellePos = grille.randomEmptyCell();
+				robot.setPoint(nouvellePos);
+				break;
+			default:
+				return;
 		}
 		int nouvellePosX = nouvellePos.getX();
 		int nouvellePosY = nouvellePos.getY();
